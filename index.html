@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>Cabezones Santa Fe - Básquet 2D</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-root">
+    <div id="game-canvas"></div>
+
+    <!-- Controles táctiles (se muestran solo en pantallas táctiles, ver style.css) -->
+    <div id="touch-controls">
+      <div id="touch-dpad">
+        <button id="btn-left" class="touch-btn dpad-btn" aria-label="Izquierda">&#9664;</button>
+        <button id="btn-jump" class="touch-btn dpad-btn" aria-label="Saltar">&#9650;</button>
+        <button id="btn-right" class="touch-btn dpad-btn" aria-label="Derecha">&#9654;</button>
+      </div>
+      <div id="touch-actions">
+        <button id="btn-switch" class="touch-btn action-btn">CAMBIO</button>
+        <button id="btn-action" class="touch-btn action-btn primary">ACCIÓN</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

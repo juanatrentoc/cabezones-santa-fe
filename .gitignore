@@ -1,0 +1,8 @@
+# Fotos de referencia de los jugadores (uso interno para diseñar los sprites,
+# no se publican: son fotos personales, no assets del juego).
+jugadores/
+
+# Basura típica de SO / editor
+.DS_Store
+Thumbs.db
+.vscode/
