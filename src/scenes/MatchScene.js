@@ -216,10 +216,8 @@ export class MatchScene extends Phaser.Scene {
       });
       sfx.bounce();
     } else if (!this.ball.holder) {
-      // la pelota ya salió volando: si está cerca, se desvía
-      const dx = this.ball.x - defender.x;
-      const dy = this.ball.y - defender.y;
-      if (Math.sqrt(dx * dx + dy * dy) < 46) {
+      // la pelota ya salió volando: si está cerca (de la cabeza a los pies), se desvía
+      if (defender.isTouchingBall(this.ball, 40, 24)) {
         this.ball.vx *= -0.6;
         this.ball.vy = -220;
         sfx.bounce();
@@ -261,9 +259,7 @@ export class MatchScene extends Phaser.Scene {
     if (!ball.holder) {
       for (const p of [this.humanActive, this.cpuActive]) {
         if (ball.ignorePlayer === p) continue;
-        const dx = ball.x - p.x;
-        const dy = ball.y - (p.y - 50 * p.scale);
-        if (Math.sqrt(dx * dx + dy * dy) < PICKUP_RADIUS) {
+        if (p.isTouchingBall(ball, PICKUP_RADIUS)) {
           ball.pickUp(p);
           break;
         }

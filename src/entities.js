@@ -205,6 +205,20 @@ export class Player {
     };
   }
 
+  /**
+   * ¿La pelota está lo bastante cerca como para tocarla/agarrarla? Compara
+   * contra el cuerpo entero (de la cabeza a los pies), no contra un punto
+   * fijo: así funciona igual si la pelota está en el piso, a la altura del
+   * pecho o por arriba de la cabeza en un salto.
+   */
+  isTouchingBall(ball, horizontalReach = 30, verticalMargin = 18) {
+    const dx = Math.abs(ball.x - this.x);
+    if (dx > horizontalReach) return false;
+    const topY = this.y - RIG_LAYOUT.torsoH * this.scale - verticalMargin;
+    const bottomY = this.y + this.legLength + verticalMargin;
+    return ball.y > topY && ball.y < bottomY;
+  }
+
   destroy() {
     this.container.destroy();
     this.nameTag.destroy();
